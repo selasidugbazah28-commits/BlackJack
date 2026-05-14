@@ -38,18 +38,31 @@ public class Player {
 
     public int getHandValue () {
         int sum = 0;
+        boolean hasAce = false;
+        boolean hasFaceCard = false;
         for (int i = 0; i < handSize; i++) {
             sum = sum + Hand[i].value;
+            if (Hand[i].name.equals("Ace")) hasAce = true;
+            if (Hand[i].name.equals("Jack") || Hand[i].name.equals("Queen") || Hand[i].name.equals("King")) hasFaceCard = true;
+        }
+        if (hasAce && hasFaceCard) {
+        return 21;
         }
         return sum;
+
     }
 
     public int getDealerValue () {
         int sum = 0;
+        boolean hasAce = false;
+        boolean hasFaceCard = false;
         for (int i = 0; i < handSize; i++) {
             if( i != 1) {
                 sum = sum + Hand[i].value;
             }
+        }
+        if (hasAce && hasFaceCard) {
+            return 21;
         }
         return sum;
     }

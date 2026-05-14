@@ -107,16 +107,21 @@ public class BasicGameApp implements Runnable, KeyListener {
                 g.setColor(Color.WHITE);
                 g.fillRect(100 + (i * 120), 150, 100, 150);
                 g.setColor(Color.BLACK);
-
-                if (dealer.handSize == 2) {
-                    g.drawString(dealer.Hand[0].name, 110 , 170);
-                    g.drawString(dealer.Hand[0].suit, 110 , 190);
-                   g.drawString("Dealer's total: " + dealer.getDealerValue(), 100, 140);
-                } else  {
+            if (dealer.handSize ==2 && dealer.getHandValue() ==21 ) {
                     g.drawString(dealer.Hand[i].name, 110 + (i * 120), 170);
                     g.drawString(dealer.Hand[i].suit, 110 + (i * 120), 190);
                     g.drawString("Dealer's total: " + dealer.getHandValue(), 100, 140);
                 }
+               else if (dealer.handSize == 2) {
+                    g.drawString(dealer.Hand[0].name, 110 , 170);
+                    g.drawString(dealer.Hand[0].suit, 110 , 190);
+                   g.drawString("Dealer's total: " + dealer.getDealerValue(), 100, 140);
+                }  else  {
+                    g.drawString(dealer.Hand[i].name, 110 + (i * 120), 170);
+                    g.drawString(dealer.Hand[i].suit, 110 + (i * 120), 190);
+                    g.drawString("Dealer's total: " + dealer.getHandValue(), 100, 140);
+                }
+
                 g.setColor(Color.WHITE);
                 g.drawString("Your total: " + user.getHandValue(), 100, 440);
             }
@@ -129,6 +134,11 @@ public class BasicGameApp implements Runnable, KeyListener {
               else if (user.getHandValue() == 21 && user.handSize == 2){
                     g.setFont(new Font("Comic Sans", Font.BOLD, 50));
                     g.drawString("BLACKJACK",500,300);
+
+            }
+            else if (dealer.getHandValue() == 21 && dealer.handSize == 2) {
+                g.setFont(new Font("Comic Sans", Font.BOLD, 45));
+                g.drawString("DEALER'S BLACKJACK", 450, 300);
 
             }
             else if (user.getHandValue() == 21) {
@@ -236,7 +246,7 @@ public class BasicGameApp implements Runnable, KeyListener {
 
             int key = e.getKeyCode();
 
-            if (key == 72 && user.getHandValue() < 21 && stand ==false) {
+            if (key == 72 && user.getHandValue() < 21 && stand ==false && dealer.getHandValue() < 21) {
                 System.out.println("You Hit");
                 user.hit(dealCard());
                 user.printInfo();

@@ -23,16 +23,19 @@ public class Card {
                   value = 10;
 
             } else if (name == "Ace") {
-                  value = 1;
+                value = 1;
+
+            }
 
 
-            } else {
+            else {
                 value = Integer.parseInt(name);
             }
         }
             public void printInfo(){
                 System.out.println(name + " of " + suit +" = " + value);
             }
+
 
         }
 
