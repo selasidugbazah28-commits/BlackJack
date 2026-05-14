@@ -36,15 +36,26 @@ public class Player {
         }
     }
 
-        public int getHandValue () {
-            int sum = 0;
-            for (int i = 0; i < handSize; i++) {
+    public int getHandValue () {
+        int sum = 0;
+        for (int i = 0; i < handSize; i++) {
+            sum = sum + Hand[i].value;
+        }
+        return sum;
+    }
+
+    public int getDealerValue () {
+        int sum = 0;
+        for (int i = 0; i < handSize; i++) {
+            if( i != 1) {
                 sum = sum + Hand[i].value;
             }
-
-
-            return sum;
         }
+        return sum;
+    }
+
+
+
         }
 
 

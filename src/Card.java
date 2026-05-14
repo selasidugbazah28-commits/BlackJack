@@ -1,14 +1,21 @@
+import java.awt.*;
+
 public class Card {
        String name = "";
        String suit = "";
        int value = 0;
+       Image image;
 
-        public Card (String suitInput, String nameInput) {
+        public Card (String suitInput, String nameInput ) {
             name = nameInput;
             suit = suitInput;
 
+
+
+
             if (name == "Jack") {
                 value = 10;
+               // image =
             } else if (name == "Queen") {
                 value = 10;
 
@@ -16,7 +23,7 @@ public class Card {
                   value = 10;
 
             } else if (name == "Ace") {
-                  value = 10;
+                  value = 1;
 
 
             } else {

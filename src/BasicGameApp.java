@@ -17,6 +17,7 @@ public class BasicGameApp implements Runnable, KeyListener {
     public Card[] deck;
     public Player user;
     public Player dealer;
+    boolean stand;
     public int indexOfDeck = 0;
     //Variable Definition Section
     //You can set their initial values too
@@ -88,8 +89,67 @@ public class BasicGameApp implements Runnable, KeyListener {
             Graphics2D g = (Graphics2D) bufferStrategy.getDrawGraphics();
             g.clearRect(0, 0, WIDTH, HEIGHT);
 
+            g.setColor(new Color(0, 100, 0));
+            g.fillRect(0, 0, WIDTH, HEIGHT);
+           // for (int i = 0; i < user.handSize; i++) {
+           //     g.drawImage(user.Hand[i].image, 100 + (i * 120), 400, 100, 150, null);
+         //   }
             //draw the images
             // Signature: drawImage(Image img, int x, int y, int width, int height, ImageObserver observer)
+            for (int i = 0; i < user.handSize; i++) {
+                g.setColor(Color.WHITE);
+                g.fillRect(100 + (i * 120), 450, 100, 150);
+                g.setColor(Color.BLACK);
+                g.drawString(user.Hand[i].name, 110 + (i * 120), 470);
+                g.drawString(user.Hand[i].suit, 110 + (i * 120), 490);
+            }
+            for (int i = 0; i < dealer.handSize; i++) {
+                g.setColor(Color.WHITE);
+                g.fillRect(100 + (i * 120), 150, 100, 150);
+                g.setColor(Color.BLACK);
+
+                if (dealer.handSize == 2) {
+                    g.drawString(dealer.Hand[0].name, 110 , 170);
+                    g.drawString(dealer.Hand[0].suit, 110 , 190);
+                   g.drawString("Dealer's total: " + dealer.getDealerValue(), 100, 140);
+                } else  {
+                    g.drawString(dealer.Hand[i].name, 110 + (i * 120), 170);
+                    g.drawString(dealer.Hand[i].suit, 110 + (i * 120), 190);
+                    g.drawString("Dealer's total: " + dealer.getHandValue(), 100, 140);
+                }
+                g.setColor(Color.WHITE);
+                g.drawString("Your total: " + user.getHandValue(), 100, 440);
+            }
+
+
+            if (user.getHandValue() > 21) {
+                g.setFont(new Font("Comic Sans", Font.BOLD, 50));
+                g.drawString("YOU LOSE", 500, 300);
+            }
+              else if (user.getHandValue() == 21 && user.handSize == 2){
+                    g.setFont(new Font("Comic Sans", Font.BOLD, 50));
+                    g.drawString("BLACKJACK",500,300);
+
+            }
+            else if (user.getHandValue() == 21) {
+                g.setFont(new Font("Comic Sans", Font.BOLD, 50));
+                g.drawString("YOU WIN", 500, 300);
+            }
+            else if (dealer.getHandValue() > 21) {
+                g.setFont(new Font("Comic Sans", Font.BOLD, 50));
+                g.drawString("YOU WIN",500,300);
+            }
+            else if (dealer.getHandValue() > user.getHandValue() && stand==true) {
+                g.setFont(new Font("Comic Sans", Font.BOLD, 50));
+                g.drawString("DEALER WINS", 600, 400);
+            } else if (user.getHandValue() > dealer.getHandValue()&& stand==true) {
+                g.setFont(new Font("Comic Sans", Font.BOLD, 50));
+                g.drawString("YOU WIN", 500,300);
+            } else if (user.getHandValue() == dealer.getHandValue()&& stand==true)  {
+                g.setFont(new Font("Comic Sans", Font.BOLD, 50));
+                g.drawString("PUSH",500,300);
+            }
+
 
 
             // Keep the code below at the end of render()
@@ -176,7 +236,7 @@ public class BasicGameApp implements Runnable, KeyListener {
 
             int key = e.getKeyCode();
 
-            if (key == 72 && user.getHandValue() < 21) {
+            if (key == 72 && user.getHandValue() < 21 && stand ==false) {
                 System.out.println("You Hit");
                 user.hit(dealCard());
                 user.printInfo();
@@ -191,14 +251,16 @@ public class BasicGameApp implements Runnable, KeyListener {
                 System.out.println("---------");
             }
 
-            if (key == 83) {
+            if (key == 83&& user.getHandValue() < 21 && stand ==false) {
                 // stand
                 System.out.println("You Chose Stand");
-
+                stand = true;
                 if (dealer.getHandValue() < 17) {
+                    pause(8);
                     dealer.hit(dealCard());
                 }
                 if (dealer.getHandValue() < 17) {
+                    pause(8);
                     dealer.hit(dealCard());
                 }
                 if (dealer.getHandValue() < 17) {
@@ -225,6 +287,23 @@ public class BasicGameApp implements Runnable, KeyListener {
                 }
 
             }
+            // r: restart.
+            if(key == 82){
+                stand = false;
+                deck = getShuffledDeck();
+                indexOfDeck = 0;
+
+                user = new Player(dealCard(), dealCard());
+                System.out.println("Player Hand:");
+                user.printInfo();
+                System.out.println("-----");
+
+                dealer = new Player(dealCard(), dealCard());
+                System.out.println("Dealer Hand:");
+                dealer.Hand[0].printInfo();
+                System.out.println("----");
+            }
+
         }
         @Override
         public void keyReleased (KeyEvent e){
